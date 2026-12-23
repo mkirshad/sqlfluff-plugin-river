@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlfluff-plugin-river"
+version = "0.1.0"
+description = "River layout for SQLFluff: line up your SQL keywords in one column"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Muhammad Kashif Irshad"}]
+requires-python = ">=3.10"
+dependencies = ["sqlfluff>=4.6.1,<5"]
+keywords = ["sqlfluff", "sql", "formatter", "linter", "dbt", "jinja", "river", "sqlstyle"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: SQL",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/mkirshad/sqlfluff-plugin-river"
+Issues = "https://github.com/mkirshad/sqlfluff-plugin-river/issues"
+Changelog = "https://github.com/mkirshad/sqlfluff-plugin-river/blob/main/CHANGELOG.md"
+Website = "https://IrshadOS.com/"
+
+[project.entry-points.sqlfluff]
+sqlfluff_river = "sqlfluff_plugin_river"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sqlfluff_plugin_river = ["*.cfg"]
